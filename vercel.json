@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/fruitopia-v3.html" }
+  ]
+}
