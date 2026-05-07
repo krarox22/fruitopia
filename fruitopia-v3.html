@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fruitopia — Smart Playful Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   FRUITOPIA v3 — Master Fix Edition
+   Palette: Royal Blue · Soft Teal · Vibrant Orange · Clay
+   Aesthetic: Claymorphism · Fredoka · Playful · Educational
+═══════════════════════════════════════════════════════ */
+:root {
+  --royal:       #0812A7;
+  --royal-dk:    #040952;
+  --royal-mid:   #0A1BC4;
+  --teal:        #85DCD0;
+  --teal-dk:     #4ABAAC;
+  --teal-lt:     #C2F0EA;
+  --orange:      #C66226;
+  --orange-dk:   #8e4419;
+  --orange-lt:   #F07840;
+  --clay:        #FFFFFF;
+  --clay-warm:   #FFF8F0;
+  --glass:       rgba(255,255,255,0.10);
+  --glass-bd:    rgba(255,255,255,0.18);
+  --glass-hover: rgba(255,255,255,0.16);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Fredoka', sans-serif;
+  background: linear-gradient(145deg, var(--royal) 0%, var(--royal-dk) 100%);
+  min-height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  color: #fff;
+}
+
+/* ── APP SHELL ──────────────────────────────────────── */
+.app {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+}
+
+/* ══════════════════════════════════════════════════════
+   SIDEBAR — Glassmorphic with Claymorphic nav items
+══════════════════════════════════════════════════════ */
+.sidebar {
+  background: rgba(4, 9, 82, 0.55);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1.5px solid var(--glass-bd);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 16px 24px;
+  gap: 4px;
+  overflow: hidden;
+  position: relative;
+  z-index: 10;
+}
+
+/* Decorative background blob in sidebar */
+.sidebar::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: -60px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(133,220,208,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.sidebar::after {
+  content: '';
+  position: absolute;
+  bottom: 80px; right: -40px;
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, rgba(198,98,38,0.10) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Logo */
+.sidebar-logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--teal);
+  text-align: center;
+  padding: 0 0 24px;
+  letter-spacing: .5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.logo-emoji {
+  font-size: 32px;
+  display: inline-block;
+  animation: logoBob 3s ease-in-out infinite;
+  filter: drop-shadow(0 4px 8px rgba(133,220,208,0.4));
+}
+
+/* Nav sections */
+.nav-section {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 16px 14px 6px;
+}
+
+/* Nav items — claymorphic pill style */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.65);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(.34,1.56,.64,1);
+  position: relative;
+}
+.nav-item:hover {
+  background: var(--glass-hover);
+  color: #fff;
+  transform: translateX(3px);
+}
+.nav-item.active {
+  background: var(--teal);
+  color: var(--royal-dk);
+  box-shadow:
+    0 6px 0 var(--teal-dk),
+    0 8px 20px rgba(133,220,208,0.35),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+  font-weight: 700;
+  transform: translateY(-1px);
+}
+.nav-item.active:hover { transform: translateY(-2px) translateX(2px); }
+.nav-icon { font-size: 17px; width: 22px; text-align: center; flex-shrink: 0; }
+.nav-badge {
+  margin-left: auto;
+  background: var(--orange);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  box-shadow: 0 2px 0 var(--orange-dk);
+}
+
+/* Player card at bottom */
+.player-card {
+  margin-top: auto;
+  background: linear-gradient(135deg, rgba(133,220,208,0.15), rgba(8,18,167,0.25));
+  border: 1.5px solid var(--glass-bd);
+  border-radius: 24px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.15),
+    0 8px 20px rgba(0,0,0,0.2);
+}
+.player-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--royal));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.2), 0 6px 16px rgba(0,0,0,0.25);
+}
+.player-info { flex: 1; min-width: 0; }
+.player-name {
+  font-size: 14px; font-weight: 700; color: #fff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.player-level { font-size: 11px; color: var(--teal); margin-top: 1px; }
+.player-settings {
+  font-size: 16px; cursor: pointer;
+  opacity: .5; transition: opacity .2s, transform .2s;
+}
+.player-settings:hover { opacity: 1; transform: rotate(45deg); }
+
+/* ══════════════════════════════════════════════════════
+   MAIN AREA
+══════════════════════════════════════════════════════ */
+.main {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 26px 18px;
+  gap: 16px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.topbar-greeting { flex: 1; }
+.topbar-greeting h1 {
+  font-size: 24px; font-weight: 700; color: #fff; line-height: 1.1;
+}
+.topbar-greeting p { font-size: 13px; color: var(--teal); margin-top: 1px; }
+
+/* Stat pills */
+.stat-pills { display: flex; gap: 8px; }
+.stat-pill {
+  background: var(--glass);
+  border: 1.5px solid var(--glass-bd);
+  backdrop-filter: blur(12px);
+  border-radius: 50px;
+  padding: 7px 16px;
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13px; font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.pill-icon { font-size: 15px; }
+.pill-val {
+  font-size: 16px; font-weight: 700; color: #fff;
+}
+.pill-lbl { font-size: 10px; color: rgba(255,255,255,0.45); }
+
+/* ── MEGA SCORE BADGE — Claymorphic Orange ───────────── */
+.mega-badge {
+  background: var(--orange);
+  border-radius: 50px;
+  padding: 10px 22px;
+  box-shadow:
+    0 6px 0 var(--orange-dk),
+    0 10px 24px rgba(198,98,38,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.35);
+  font-size: 14px; font-weight: 700;
+  transform: rotate(-1.5deg);
+  white-space: nowrap;
+  transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
+  cursor: default;
+}
+.mega-badge:hover {
+  transform: rotate(0deg) scale(1.05) translateY(-2px);
+  box-shadow: 0 10px 0 var(--orange-dk), 0 14px 30px rgba(198,98,38,0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+}
+
+/* XP Progress */
+.progress-row {
+  display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+}
+.progress-label {
+  font-size: 11px; font-weight: 700;
+  color: rgba(255,255,255,0.45);
+  white-space: nowrap; letter-spacing: .5px; text-transform: uppercase;
+}
+.progress-track {
+  flex: 1; height: 12px;
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px; overflow: visible;
+  position: relative;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+.progress-vine {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal-dk), var(--teal), #7ff8ec);
+  border-radius: 12px;
+  transition: width 0.6s cubic-bezier(.34,1.56,.64,1);
+  position: relative;
+  box-shadow: 0 2px 8px rgba(133,220,208,0.5);
+}
+.progress-vine::after {
+  content: '';
+  position: absolute; right: -6px; top: 50%;
+  transform: translateY(-50%);
+  width: 18px; height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--teal), 0 4px 8px rgba(0,0,0,0.2);
+}
+.progress-pct {
+  font-size: 13px; font-weight: 700; color: var(--teal); white-space: nowrap;
+}
+
+/* Content row */
+.content-row {
+  flex: 1; min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 196px;
+  gap: 16px;
+}
+
+/* ══════════════════════════════════════════════════════
+   CLAYMORPHIC GAME CARD
+══════════════════════════════════════════════════════ */
+.game-card {
+  background: var(--clay-warm);
+  border-radius: 36px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    inset 6px 6px 16px rgba(0,0,0,0.05),
+    inset -4px -4px 12px rgba(255,255,255,0.95),
+    0 24px 48px rgba(0,0,0,0.35),
+    0 3px 0 rgba(255,255,255,0.4),
+    0 -2px 0 rgba(0,0,0,0.08);
+}
+
+/* Mac-style chrome bar */
+.game-chrome {
+  position: absolute; top: 0; left: 0; right: 0;
+  z-index: 5; padding: 13px 18px 0;
+  display: flex; align-items: center; gap: 10px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.7) 0%, transparent 100%);
+}
+.chrome-dots { display: flex; gap: 6px; }
+.chrome-dot {
+  width: 11px; height: 11px; border-radius: 50%;
+  box-shadow: inset 0 -1px 2px rgba(0,0,0,0.2);
+}
+.chrome-dot:nth-child(1) { background: #ff5f57; }
+.chrome-dot:nth-child(2) { background: #febc2e; }
+.chrome-dot:nth-child(3) { background: #28c840; }
+.chrome-label {
+  margin-left: auto;
+  font-size: 11px; font-weight: 600;
+  color: rgba(0,0,0,0.2); letter-spacing: 1px;
+}
+
+/* Game viewport — the actual canvas area */
+.game-viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 0 36px 36px;
+  margin-top: 36px; /* space for chrome */
+}
+.game-viewport video,
+.game-viewport canvas {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+
+/* ── FIX #1: Webcam visibility — opacity 0.6, full color ─ */
+.game-viewport #webcam {
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0.6;           /* was 0.18 — now clearly visible */
+  filter: none;           /* removed grayscale — full color hands */
+  pointer-events: none;
+  z-index: 1;
+}
+.game-viewport #gameCanvas { z-index: 2; cursor: none; }
+.game-viewport #overlay    { z-index: 3; pointer-events: none; }
+.game-viewport #flashOverlay {
+  position: absolute; top:0; left:0; width:100%; height:100%;
+  opacity: 0; pointer-events: none; z-index: 50;
+}
+.game-viewport #scorecardCanvas { display: none; }
+
+/* HUD inside viewport */
+#hud {
+  position: absolute; top:0; left:0;
+  width:100%; height:100%;
+  pointer-events: none; z-index: 20;
+}
+
+/* Game screens */
+.screen {
+  position: absolute; top:0; left:0;
+  width:100%; height:100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 30;
+  transition: opacity .4s;
+}
+.screen.hidden { opacity: 0; pointer-events: none; }
+
+/* ── SCREEN BACKGROUNDS — bright airy teal→blue ─────── */
+#startScreen {
+  background: radial-gradient(ellipse at 50% 35%,
+    rgba(133,220,208,0.28) 0%,
+    rgba(10,27,196,0.88) 55%,
+    rgba(4,9,82,0.97) 100%);
+}
+#gameOverScreen {
+  background: radial-gradient(ellipse at 50% 35%,
+    rgba(255,140,80,0.22) 0%,
+    rgba(10,27,196,0.88) 55%,
+    rgba(4,9,82,0.97) 100%);
+  gap: 4px;
+}
+
+/* ── HUD SCORE ────────────────────────────────────────── */
+#scoreDisplay {
+  position: absolute; top: 14px; right: 16px; text-align: right;
+}
+#scoreLabel {
+  font-size: 10px; color: rgba(255,255,255,0.5);
+  letter-spacing: 3px; text-transform: uppercase;
+}
+#scoreNum {
+  font-size: 42px; color: #fff; line-height: 1; font-weight: 700;
+  text-shadow: 0 0 20px rgba(255,200,50,0.8), 0 3px 0 rgba(0,0,0,0.5);
+  transition: transform .1s;
+}
+#scoreNum.pop { transform: scale(1.28); }
+#livesDisplay {
+  position: absolute; top: 14px; left: 16px;
+  display: flex; gap: 4px; font-size: 22px;
+}
+#highScoreDisplay {
+  position: absolute; top: 64px; right: 16px;
+  font-size: 11px; color: rgba(255,220,80,.6);
+}
+#rankBadge {
+  position: absolute; top: 14px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px; color: rgba(255,255,255,.55);
+  pointer-events: none; letter-spacing: .5px; white-space: nowrap;
+}
+#comboDisplay {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 0; color: #fff;
+  text-shadow: 0 0 20px #FFD700, 0 3px 0 rgba(0,0,0,.4);
+  pointer-events: none; z-index: 25;
+  opacity: 0; text-align: center; white-space: nowrap;
+  transition: opacity .3s;
+}
+#slowmoBanner {
+  position: absolute; top: 38%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: clamp(22px,4vw,44px);
+  color: var(--teal-lt);
+  text-shadow: 0 0 30px rgba(133,220,208,.9);
+  pointer-events: none; z-index: 26;
+  opacity: 0; text-align: center; letter-spacing: 3px; transition: opacity .4s;
+}
+
+/* ── START / GAMEOVER SCREEN TEXT ────────────────────── */
+.game-title {
+  font-size: clamp(30px,5vw,58px); font-weight: 700; color: #fff;
+  text-shadow: 0 0 40px rgba(133,220,208,.8), 0 5px 0 var(--teal-dk);
+  letter-spacing: 1px; line-height: 1; text-align: center;
+  animation: titleBob 2.5s ease-in-out infinite;
+}
+.title-sub {
+  font-size: clamp(11px,1.8vw,14px); font-weight: 600;
+  color: rgba(255,255,255,.5);
+  letter-spacing: 5px; text-transform: uppercase;
+  margin-top: 6px; text-align: center;
+}
+.fruit-row {
+  display: flex; gap: 10px; margin: 16px 0;
+  font-size: clamp(26px,4vw,44px);
+  animation: fruitBounce 1s ease-in-out infinite alternate;
+}
+
+/* ── DWELL BUTTON — Vibrant Orange Claymorphic ─────── */
+.dwell-btn {
+  position: relative;
+  background: linear-gradient(180deg, var(--orange-lt) 0%, var(--orange) 100%);
+  border: none;
+  border-radius: 50px;
+  padding: 14px 38px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(16px,2.5vw,21px);
+  font-weight: 700;
+  color: #fff;
+  cursor: none;
+  /* Thick bottom border = "squashy toy" clay feel */
+  box-shadow:
+    0 8px 0 var(--orange-dk),
+    0 12px 28px rgba(198,98,38,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.4),
+    inset 0 -2px 0 rgba(0,0,0,0.12);
+  transition: transform .12s cubic-bezier(.34,1.56,.64,1), box-shadow .12s;
+  pointer-events: none;
+  overflow: hidden;
+  margin: 8px;
+  letter-spacing: .3px;
+}
+.dwell-btn:active, .dwell-btn.pressing {
+  transform: translateY(6px);
+  box-shadow:
+    0 2px 0 var(--orange-dk),
+    0 4px 12px rgba(198,98,38,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+}
+/* Restart button — Royal Blue clay */
+#restartBtn {
+  background: linear-gradient(180deg, #5B7FFF 0%, var(--royal-mid) 100%);
+  box-shadow:
+    0 8px 0 #040952,
+    0 12px 28px rgba(8,18,167,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.35);
+}
+#restartBtn.pressing {
+  box-shadow: 0 2px 0 #040952, 0 4px 12px rgba(8,18,167,0.4), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+
+.dwell-progress {
+  position: absolute; bottom: 0; left: 0;
+  height: 5px; background: rgba(255,255,255,.9);
+  width: 0%; border-radius: 0 0 50px 50px;
+}
+.hint-text {
+  font-size: 11px; color: rgba(255,255,255,.3); margin-top: 10px;
+}
+#cameraStatus {
+  font-size: 12px; color: rgba(255,220,100,.8); margin-top: 16px;
+}
+
+.go-title {
+  font-size: clamp(36px,7vw,68px); font-weight: 700; color: #FF6B6B;
+  text-shadow: 0 0 30px rgba(255,80,80,.7), 0 4px 0 #8b0000;
+  animation: shake .5s ease-in-out;
+}
+.go-score {
+  font-size: clamp(13px,2.5vw,20px); font-weight: 700;
+  color: rgba(255,255,255,.65); margin: 8px 0 0; letter-spacing: 2px; text-transform: uppercase;
+}
+.go-final {
+  font-size: clamp(46px,9vw,88px); font-weight: 700; color: #FFD700;
+  text-shadow: 0 0 20px rgba(255,215,0,.7), 0 4px 0 #a07800; line-height: 1;
+}
+.new-high {
+  font-size: clamp(14px,2vw,20px); font-weight: 700;
+  color: var(--teal-lt); text-shadow: 0 0 15px rgba(133,220,208,.6);
+  animation: pulse .5s ease-in-out infinite alternate; display: none;
+}
+.new-high.show { display: block; }
+#rankResult {
+  font-size: clamp(17px,3vw,26px); font-weight: 700;
+  margin: 4px 0 12px; text-align: center;
+}
+.go-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+/* Download scorecard — Teal claymorphic */
+#downloadBtn {
+  background: linear-gradient(180deg, var(--teal) 0%, var(--teal-dk) 100%);
+  border: none; border-radius: 50px; padding: 12px 26px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(13px,2vw,17px); font-weight: 700;
+  color: var(--royal-dk); cursor: pointer;
+  box-shadow:
+    0 6px 0 #2e9088,
+    0 10px 22px rgba(133,220,208,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+  transition: transform .12s cubic-bezier(.34,1.56,.64,1), box-shadow .12s;
+  margin: 6px;
+}
+#downloadBtn:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 #2e9088, 0 3px 10px rgba(133,220,208,0.3);
+}
+
+/* ══════════════════════════════════════════════════════
+   RIGHT PANEL — Glassmorphic cards
+══════════════════════════════════════════════════════ */
+.right-panel {
+  display: flex; flex-direction: column; gap: 12px;
+  overflow-y: auto; overflow-x: hidden;
+  padding-right: 2px; scrollbar-width: none;
+}
+.right-panel::-webkit-scrollbar { display: none; }
+
+.panel-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1.5px solid var(--glass-bd);
+  border-radius: 26px;
+  padding: 15px 16px;
+  flex-shrink: 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.14),
+    0 8px 20px rgba(0,0,0,0.15);
+}
+.panel-title {
+  font-size: 10px; font-weight: 700;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* Lives */
+.lives-row {
+  display: flex; gap: 6px; justify-content: center; font-size: 26px;
+}
+
+/* Fruit collection */
+.fruit-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 7px;
+}
+.fruit-chip {
+  background: rgba(0,0,0,0.18);
+  border-radius: 16px; padding: 7px 4px;
+  text-align: center; font-size: 20px;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: transform .15s cubic-bezier(.34,1.56,.64,1);
+  cursor: default;
+}
+.fruit-chip:hover { transform: scale(1.2); }
+.fruit-count {
+  font-size: 9px; font-weight: 700; color: var(--teal);
+  display: block; margin-top: 1px;
+}
+
+/* Daily challenges */
+.challenge-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.challenge-item:last-child { border-bottom: none; }
+.challenge-icon {
+  font-size: 18px; flex-shrink: 0;
+  width: 34px; height: 34px;
+  background: rgba(0,0,0,0.18);
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+}
+.challenge-info { flex: 1; min-width: 0; }
+.challenge-name {
+  font-size: 11px; font-weight: 700; color: #fff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.challenge-bar-track {
+  height: 4px; background: rgba(255,255,255,0.08);
+  border-radius: 4px; margin-top: 5px; overflow: hidden;
+}
+.challenge-bar-fill {
+  height: 100%; border-radius: 4px;
+  background: linear-gradient(90deg, var(--teal-dk), var(--teal));
+  transition: width .4s ease;
+}
+
+/* Rank panel */
+.rank-display { text-align: center; padding: 4px 0; }
+.rank-badge-big { font-size: 30px; margin-bottom: 5px; }
+.rank-name { font-size: 14px; font-weight: 700; color: var(--teal); }
+.rank-score-label {
+  font-size: 9px; color: rgba(255,255,255,0.35);
+  margin-top: 5px; letter-spacing: 1px; text-transform: uppercase;
+}
+.rank-score-val {
+  font-size: 26px; font-weight: 700; color: #fff; line-height: 1;
+}
+
+/* ── ANIMATIONS ─────────────────────────────────────── */
+@keyframes titleBob {
+  0%,100% { transform: translateY(0) rotate(-1deg); }
+  50%     { transform: translateY(-8px) rotate(1deg); }
+}
+@keyframes fruitBounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-10px); }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-10px) rotate(-2deg); }
+  40% { transform: translateX(10px) rotate(2deg); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+@keyframes pulse {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+@keyframes logoBob {
+  0%,100% { transform: rotate(-6deg); }
+  50%     { transform: rotate(6deg); }
+}
+
+/* Responsive */
+@media (max-width:960px) {
+  .app { grid-template-columns: 230px 1fr; }
+  .content-row { grid-template-columns: 1fr; }
+  .right-panel { display: none; }
+}
+@media (max-width:660px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+}
+
+/* ── Reduced motion: tone down shake, flash, and bob ──── */
+@media (prefers-reduced-motion: reduce) {
+  .game-title, .logo-emoji, .fruit-row { animation: none !important; }
+  #flashOverlay { display: none; }
+}
+
+/* ── Pause overlay ─────────────────────────────────────── */
+#pauseScreen {
+  background: radial-gradient(ellipse at 50% 35%,
+    rgba(10,27,196,0.65) 0%, rgba(4,9,82,0.92) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+#pauseScreen .game-title { font-size: clamp(28px,5vw,52px); }
+
+/* ── Top-right game controls (mute + pause hint) ──────── */
+.game-controls {
+  position: absolute; top: 12px; right: 120px;
+  display: flex; gap: 8px; z-index: 22;
+  pointer-events: auto;
+}
+.ctrl-btn {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.35);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  color: #fff; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: transform .15s, background .15s;
+}
+.ctrl-btn:hover { transform: scale(1.1); background: rgba(0,0,0,0.55); }
+.ctrl-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* ── Leaderboard on game-over screen ──────────────────── */
+.leaderboard {
+  margin: 10px 0 4px;
+  min-width: 220px;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.85);
+}
+.leaderboard-title {
+  font-size: 10px; font-weight: 700;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 6px; text-align: center;
+}
+.leaderboard-row {
+  display: flex; justify-content: space-between;
+  padding: 2px 0;
+  font-weight: 600;
+}
+.leaderboard-row.current { color: var(--teal); }
+.leaderboard-empty {
+  text-align: center;
+  color: rgba(255,255,255,0.35);
+  font-style: italic;
+}
+
+/* ── Nav panel overlay (Stats, Settings, etc.) ─────────── */
+.nav-panel {
+  position: absolute;
+  top: 36px; left: 0; right: 0; bottom: 0;
+  background: var(--clay-warm);
+  border-radius: 0 0 36px 36px;
+  padding: 34px 32px 28px;
+  overflow-y: auto;
+  z-index: 45;
+  color: var(--royal-dk);
+  font-family: 'Fredoka', sans-serif;
+}
+.nav-panel.hidden { display: none; }
+.nav-panel h2 {
+  font-size: 26px; font-weight: 700;
+  color: var(--royal); margin-bottom: 4px;
+}
+.nav-panel .panel-sub {
+  font-size: 13px; color: rgba(0,0,0,0.5);
+  margin-bottom: 22px;
+}
+.nav-panel .panel-close {
+  position: absolute; top: 14px; right: 18px;
+  background: var(--royal); color: #fff;
+  border: none; border-radius: 50%;
+  width: 34px; height: 34px;
+  cursor: pointer; font-size: 18px; font-weight: 700;
+  box-shadow: 0 4px 0 var(--royal-dk);
+  transition: transform .1s;
+}
+.nav-panel .panel-close:hover { transform: translateY(1px); }
+.nav-panel .panel-close:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--royal-dk); }
+.np-section {
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.np-section h3 {
+  font-size: 13px; font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 1.2px; text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.np-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0;
+  font-size: 14px; color: var(--royal-dk);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.np-row:last-child { border-bottom: none; }
+.np-row .np-val { font-weight: 700; color: var(--royal); }
+.np-btn {
+  background: var(--orange); color: #fff; border: none;
+  padding: 9px 18px; border-radius: 24px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 3px 0 var(--orange-dk);
+  transition: transform .1s;
+}
+.np-btn:hover { transform: translateY(1px); }
+.np-btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--orange-dk); }
+.np-btn.teal { background: var(--teal-dk); box-shadow: 0 3px 0 #2e9088; }
+.np-btn.red  { background: #e74c3c; box-shadow: 0 3px 0 #a33022; }
+.np-toggle {
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer; font-size: 14px;
+}
+.np-toggle input { width: 18px; height: 18px; cursor: pointer; }
+.np-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 10px;
+}
+.np-chip {
+  background: var(--clay-warm);
+  border: 2px solid rgba(0,0,0,0.08);
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+  font-size: 28px;
+}
+.np-chip .np-chip-count {
+  display: block;
+  font-size: 11px; font-weight: 700;
+  color: var(--teal-dk); margin-top: 2px;
+}
+.np-steps { list-style: none; padding: 0; }
+.np-steps li {
+  padding: 10px 0 10px 36px;
+  position: relative;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.np-steps li::before {
+  content: counter(step);
+  counter-increment: step;
+  position: absolute; left: 0; top: 9px;
+  width: 26px; height: 26px;
+  background: var(--teal); color: var(--royal-dk);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px;
+}
+.np-steps { counter-reset: step; }
+
+/* ── Keyboard hint under screens ──────────────────────── */
+.kbd-hint {
+  font-size: 10px; color: rgba(255,255,255,0.35);
+  margin-top: 6px; letter-spacing: 1px;
+}
+.kbd-hint kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  margin: 0 2px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  color: rgba(255,255,255,0.75);
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ══ SIDEBAR ════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-emoji">🍉</span> Fruitopia
+    </div>
+
+    <div class="nav-section">Play</div>
+    <div class="nav-item active" onclick="setNav(this,'game')">
+      <span class="nav-icon">🎮</span> Fruit Slice AR
+    </div>
+    <div class="nav-item" onclick="setNav(this,'speed')">
+      <span class="nav-icon">🏹</span> Speed Round
+      <span class="nav-badge">NEW</span>
+    </div>
+
+    <div class="nav-section">Learn</div>
+    <div class="nav-item" onclick="setNav(this,'learn')">
+      <span class="nav-icon">🎓</span> Learning Path
+    </div>
+    <div class="nav-item" onclick="setNav(this,'challenges')">
+      <span class="nav-icon">🏆</span> Challenges
+      <span class="nav-badge">3</span>
+    </div>
+    <div class="nav-item" onclick="setNav(this,'stickers')">
+      <span class="nav-icon">🎨</span> My Stickers
+    </div>
+
+    <div class="nav-section">Account</div>
+    <div class="nav-item" onclick="setNav(this,'stats')">
+      <span class="nav-icon">📊</span> Stats
+    </div>
+    <div class="nav-item" onclick="setNav(this,'settings')">
+      <span class="nav-icon">⚙️</span> Settings
+    </div>
+
+    <div class="player-card">
+      <div class="player-avatar">🥷</div>
+      <div class="player-info">
+        <div class="player-name">Ninja Kid</div>
+        <div class="player-level" id="sidebarRank">Lv.12 · Orchard Guardian</div>
+      </div>
+      <div class="player-settings">⚙️</div>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN ══════════════════════════════════════════ -->
+  <main class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-greeting">
+        <h1>Welcome Back, Ninja! 👋</h1>
+        <p>Level 12 · Orchard Guardian · Keep slicing!</p>
+      </div>
+      <div class="stat-pills">
+        <div class="stat-pill">
+          <span class="pill-icon">🔥</span>
+          <span class="pill-val">7</span>
+          <span class="pill-lbl">streak</span>
+        </div>
+        <div class="stat-pill">
+          <span class="pill-icon">⭐</span>
+          <span class="pill-val" id="topbarHS">0</span>
+          <span class="pill-lbl">best</span>
+        </div>
+      </div>
+      <div class="mega-badge">SCORE: <span id="megaScore">0</span></div>
+    </div>
+
+    <!-- XP bar -->
+    <div class="progress-row">
+      <span class="progress-label">XP to Next Rank</span>
+      <div class="progress-track">
+        <div class="progress-vine" id="xpBar" style="width:42%"></div>
+      </div>
+      <span class="progress-pct" id="xpPct">42%</span>
+    </div>
+
+    <!-- Game + right panel -->
+    <div class="content-row">
+
+      <!-- Claymorphic game card -->
+      <div class="game-card">
+        <div class="game-chrome">
+          <div class="chrome-dots">
+            <div class="chrome-dot"></div>
+            <div class="chrome-dot"></div>
+            <div class="chrome-dot"></div>
+          </div>
+          <span class="chrome-label">FRUIT SLICE AR · HAND TRACKING</span>
+        </div>
+
+        <!-- ══ GAME VIEWPORT ══ -->
+        <div class="game-viewport" id="gameViewport">
+
+          <video id="webcam" autoplay muted playsinline></video>
+          <canvas id="gameCanvas"></canvas>
+          <canvas id="overlay"></canvas>
+          <canvas id="scorecardCanvas" width="600" height="400" style="display:none;"></canvas>
+          <div id="flashOverlay"></div>
+
+          <div id="hud">
+            <div id="scoreDisplay">
+              <div id="scoreLabel">Score</div>
+              <div id="scoreNum">0</div>
+            </div>
+            <div id="highScoreDisplay">Best: <span id="highScoreVal">0</span></div>
+            <div id="livesDisplay"></div>
+            <div id="comboDisplay"></div>
+            <div id="rankBadge">🥗 Fruit Salad Beginner</div>
+            <div id="slowmoBanner">✦ SLOW MOTION ✦</div>
+            <div class="game-controls">
+              <button class="ctrl-btn" id="muteBtn" title="Mute (M)" aria-label="Toggle sound">🔊</button>
+              <button class="ctrl-btn" id="pauseBtn" title="Pause (P)" aria-label="Pause game">⏸</button>
+            </div>
+          </div>
+
+          <!-- Start Screen -->
+          <div class="screen" id="startScreen">
+            <div class="game-title">🍉 Fruit Slice AR</div>
+            <div class="title-sub">✦ Fruitopia · Viral Edition ✦</div>
+            <div class="fruit-row">🍓 🍍 🍊 🍉</div>
+            <button class="dwell-btn" id="startBtn">
+              ✨ Start Game
+              <div class="dwell-progress" id="startProgress"></div>
+            </button>
+            <div class="hint-text">👆 Hover finger 2 sec — or just click!</div>
+            <div class="kbd-hint"><kbd>Space</kbd> start · <kbd>P</kbd> pause · <kbd>M</kbd> mute</div>
+            <div id="cameraStatus">📷 Loading camera...</div>
+          </div>
+
+          <!-- Pause Screen -->
+          <div class="screen hidden" id="pauseScreen">
+            <div class="game-title">⏸ Paused</div>
+            <div class="title-sub">Press P or click to resume</div>
+            <button class="dwell-btn" id="resumeBtn">
+              ▶️ Resume
+              <div class="dwell-progress" id="resumeProgress"></div>
+            </button>
+            <div class="kbd-hint"><kbd>P</kbd> resume · <kbd>Esc</kbd> quit</div>
+          </div>
+
+          <!-- Game Over -->
+          <div class="screen hidden" id="gameOverScreen">
+            <div class="go-title">💥 Game Over!</div>
+            <div class="go-score">Final Score</div>
+            <div class="go-final" id="finalScore">0</div>
+            <div class="new-high" id="newHighMsg">🏆 New High Score! 🏆</div>
+            <div id="rankResult"></div>
+            <div class="leaderboard" id="leaderboard">
+              <div class="leaderboard-title">🏅 Top 5</div>
+              <div id="leaderboardList"></div>
+            </div>
+            <div class="go-btns">
+              <button class="dwell-btn" id="restartBtn">
+                🔄 Play Again
+                <div class="dwell-progress" id="restartProgress"></div>
+              </button>
+              <button id="downloadBtn">📸 Scorecard</button>
+            </div>
+            <div class="hint-text">👆 Hover to restart — or click!</div>
+            <div class="kbd-hint"><kbd>Space</kbd> restart · <kbd>Esc</kbd> menu</div>
+          </div>
+
+          <!-- Nav panel overlay for Stats / Settings / etc. -->
+          <div class="nav-panel hidden" id="navPanel">
+            <button class="panel-close" id="navPanelClose" aria-label="Close">×</button>
+            <div id="navPanelBody"></div>
+          </div>
+
+        </div><!-- /game-viewport -->
+      </div><!-- /game-card -->
+
+      <!-- Right panel -->
+      <div class="right-panel">
+
+        <div class="panel-card">
+          <div class="panel-title">Lives</div>
+          <div class="lives-row" id="panelLives">❤️❤️❤️</div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">Rank</div>
+          <div class="rank-display">
+            <div class="rank-badge-big" id="panelRankIcon">🥗</div>
+            <div class="rank-name" id="panelRankName">Fruit Salad Beginner</div>
+            <div class="rank-score-label">Current Score</div>
+            <div class="rank-score-val" id="panelScore">0</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">Fruits Sliced</div>
+          <div class="fruit-grid">
+            <div class="fruit-chip">🍉<span class="fruit-count" id="fc-wm">0</span></div>
+            <div class="fruit-chip">🍓<span class="fruit-count" id="fc-sb">0</span></div>
+            <div class="fruit-chip">🍍<span class="fruit-count" id="fc-pa">0</span></div>
+            <div class="fruit-chip">🍊<span class="fruit-count" id="fc-or">0</span></div>
+            <div class="fruit-chip">🍇<span class="fruit-count" id="fc-gr">0</span></div>
+            <div class="fruit-chip">💣<span class="fruit-count" id="fc-bm" style="color:#ff6b6b;">0</span></div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">Daily Challenges</div>
+          <div class="challenge-item">
+            <div class="challenge-icon">⚡</div>
+            <div class="challenge-info">
+              <div class="challenge-name">Score 500 pts</div>
+              <div class="challenge-bar-track">
+                <div class="challenge-bar-fill" id="ch1bar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="challenge-item">
+            <div class="challenge-icon">🔥</div>
+            <div class="challenge-info">
+              <div class="challenge-name">5x Combo</div>
+              <div class="challenge-bar-track">
+                <div class="challenge-bar-fill" id="ch2bar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="challenge-item">
+            <div class="challenge-icon">🍉</div>
+            <div class="challenge-info">
+              <div class="challenge-name">Slice 10 fruits</div>
+              <div class="challenge-bar-track">
+                <div class="challenge-bar-fill" id="ch3bar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /right-panel -->
+    </div><!-- /content-row -->
+  </main>
+</div>
+
+<!-- Pure game logic (loaded first so window.GameCore is ready) -->
+<script src="game-core.js"></script>
+
+<!-- MediaPipe CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  FRUITOPIA v3 — Master Fix Edition
+//  Fixes: coordinate mapping · webcam opacity · bright BG ·
+//         candy fruit colors · orange clay buttons · shine dots
+// ═══════════════════════════════════════════════════════════════
+
+function setNav(el, route) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  routeNav(route);
+}
+
+function routeNav(route) {
+  const panel = document.getElementById('navPanel');
+  const body  = document.getElementById('navPanelBody');
+  if (route === 'game') {
+    panel.classList.add('hidden');
+    if (typeof speedMode !== 'undefined') speedMode = false;
+    return;
+  }
+  if (route === 'speed') {
+    panel.classList.add('hidden');
+    startSpeedRound();
+    return;
+  }
+  body.innerHTML = buildNavPanel(route);
+  panel.classList.remove('hidden');
+  // Wire any buttons rendered inside the panel
+  wireNavPanelButtons(route);
+}
+
+function buildNavPanel(route) {
+  if (route === 'stats')      return viewStats();
+  if (route === 'challenges') return viewChallenges();
+  if (route === 'stickers')   return viewStickers();
+  if (route === 'learn')      return viewLearn();
+  if (route === 'settings')   return viewSettings();
+  return '<h2>Coming soon</h2>';
+}
+
+function viewStats() {
+  const lb = loadLeaderboard();
+  const total = Object.values(fruitCounts).reduce((a,b)=>a+b,0);
+  const lbRows = lb.length
+    ? lb.map((s,i)=>`<div class="np-row"><span>#${i+1}</span><span class="np-val">${s.toLocaleString()}</span></div>`).join('')
+    : '<div class="np-row"><em>No scores yet — play a round!</em></div>';
+  return `
+    <h2>📊 Stats</h2>
+    <div class="panel-sub">Your all-time Fruitopia numbers</div>
+    <div class="np-section">
+      <h3>Records</h3>
+      <div class="np-row"><span>Personal best</span><span class="np-val">${highScore.toLocaleString()}</span></div>
+      <div class="np-row"><span>Current rank</span><span class="np-val">${getRank(highScore).icon} ${getRank(highScore).label}</span></div>
+      <div class="np-row"><span>Total fruits sliced</span><span class="np-val">${total}</span></div>
+      <div class="np-row"><span>Bombs hit</span><span class="np-val">${fruitCounts.bomb||0}</span></div>
+    </div>
+    <div class="np-section">
+      <h3>🏅 Top 5 scores</h3>
+      ${lbRows}
+    </div>`;
+}
+
+function viewChallenges() {
+  const pct = (cur,tgt)=>Math.min(Math.round(cur/tgt*100),100);
+  const c1 = pct(highScore, 500);
+  const total = Object.values(fruitCounts).reduce((a,b)=>a+b,0);
+  const c3 = pct(total, 10);
+  return `
+    <h2>🏆 Daily Challenges</h2>
+    <div class="panel-sub">Complete these by end of day for bonus XP</div>
+    <div class="np-section">
+      <div class="np-row"><span>⚡ Score 500 pts in one run</span><span class="np-val">${c1}%</span></div>
+      <div class="np-row"><span>🔥 Hit a 5× combo</span><span class="np-val">Play to track</span></div>
+      <div class="np-row"><span>🍉 Slice 10 fruits total</span><span class="np-val">${c3}%</span></div>
+      <div class="np-row"><span>💣 Avoid 3 bombs in a row</span><span class="np-val">Play to track</span></div>
+    </div>`;
+}
+
+function viewStickers() {
+  const chips = Object.entries(fruitCounts).map(([k,v])=>{
+    const emoji = {watermelon:'🍉',strawberry:'🍓',pineapple:'🍍',orange:'🍊',grape:'🍇',bomb:'💣'}[k];
+    return `<div class="np-chip">${emoji}<span class="np-chip-count">${v||0}</span></div>`;
+  }).join('');
+  return `
+    <h2>🎨 My Stickers</h2>
+    <div class="panel-sub">Every fruit you've sliced this session</div>
+    <div class="np-section">
+      <div class="np-grid">${chips}</div>
+    </div>
+    <div class="np-section">
+      <h3>How to earn more</h3>
+      <div class="np-row"><span>Slice any fruit</span><span class="np-val">+1 sticker</span></div>
+      <div class="np-row"><span>Hit a 3× combo</span><span class="np-val">Bonus +50 pts</span></div>
+    </div>`;
+}
+
+function viewLearn() {
+  return `
+    <h2>🎓 Learning Path</h2>
+    <div class="panel-sub">The quick way to get good at Fruit Slice AR</div>
+    <div class="np-section">
+      <h3>Getting started</h3>
+      <ol class="np-steps">
+        <li>Allow camera access when prompted — your webcam powers hand tracking and never leaves this device.</li>
+        <li>Hold one hand in view. A teal dot should appear on your index fingertip.</li>
+        <li>Swipe your fingertip across a flying fruit to slice it.</li>
+        <li>Move fast! Slow drags don't count as slices.</li>
+        <li>Avoid the black bombs — each one costs a life.</li>
+      </ol>
+    </div>
+    <div class="np-section">
+      <h3>Score more</h3>
+      <div class="np-row"><span>Three slices in under 0.65s</span><span class="np-val">+50 combo bonus</span></div>
+      <div class="np-row"><span>Rainbow blade</span><span class="np-val">5× combo</span></div>
+      <div class="np-row"><span>No-camera mode</span><span class="np-val">Use mouse / touch</span></div>
+    </div>`;
+}
+
+function viewSettings() {
+  const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return `
+    <h2>⚙️ Settings</h2>
+    <div class="panel-sub">Audio, accessibility, and data</div>
+    <div class="np-section">
+      <h3>Audio</h3>
+      <label class="np-toggle">
+        <input type="checkbox" id="setMute" ${muted?'checked':''}>
+        <span>Mute all sounds</span>
+      </label>
+    </div>
+    <div class="np-section">
+      <h3>Accessibility</h3>
+      <div class="np-row">
+        <span>Reduced motion</span>
+        <span class="np-val">${rm?'On (OS-controlled)':'Off'}</span>
+      </div>
+      <div class="np-row" style="font-size:12px;color:rgba(0,0,0,0.5);">
+        Enable "Reduce motion" in your OS settings to dim the shake and flash effects.
+      </div>
+    </div>
+    <div class="np-section">
+      <h3>Data</h3>
+      <div class="np-row">
+        <span>Clear local leaderboard</span>
+        <button class="np-btn red" id="setClearLB">Clear</button>
+      </div>
+      <div class="np-row">
+        <span>Reset personal best</span>
+        <button class="np-btn red" id="setClearHS">Reset</button>
+      </div>
+      <div class="np-row" style="font-size:12px;color:rgba(0,0,0,0.5);">
+        All data lives only in this browser — nothing is uploaded.
+      </div>
+    </div>`;
+}
+
+function wireNavPanelButtons(route) {
+  if (route === 'settings') {
+    const mute = document.getElementById('setMute');
+    if (mute) mute.addEventListener('change', () => {
+      if (mute.checked !== muted) toggleMute();
+    });
+    const clb = document.getElementById('setClearLB');
+    if (clb) clb.addEventListener('click', () => {
+      localStorage.removeItem(LB_KEY);
+      document.getElementById('navPanelBody').innerHTML = buildNavPanel('settings');
+      wireNavPanelButtons('settings');
+    });
+    const chs = document.getElementById('setClearHS');
+    if (chs) chs.addEventListener('click', () => {
+      highScore = 0;
+      localStorage.setItem('fruitopiaHSv3', '0');
+      document.getElementById('topbarHS').textContent = '0';
+      document.getElementById('highScoreVal').textContent = '0';
+      syncRankUI();
+    });
+  }
+}
+
+// Speed Round: a faster, bomb-ier variant of the base game
+let speedMode = false;
+function startSpeedRound() {
+  speedMode = true;
+  // Close any overlays and boot straight into a tougher game
+  document.getElementById('navPanel').classList.add('hidden');
+  document.getElementById('gameOverScreen').classList.add('hidden');
+  document.getElementById('pauseScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.add('hidden');
+  startGame();
+  // Crank the difficulty for the Speed Round
+  spawnInterval = 45;
+  difficulty = 1.6;
+}
+
+// Close button on the nav panel → back to game
+document.getElementById('navPanelClose').addEventListener('click', () => {
+  document.getElementById('navPanel').classList.add('hidden');
+  // Re-highlight the Fruit Slice AR nav item
+  const items = document.querySelectorAll('.nav-item');
+  items.forEach(n => n.classList.remove('active'));
+  if (items[0]) items[0].classList.add('active');
+});
+
+// ── Canvas / Viewport setup ───────────────────────────────────
+const viewport = document.getElementById('gameViewport');
+const canvas   = document.getElementById('gameCanvas');
+const ctx      = canvas.getContext('2d');
+const overlayCanvas = document.getElementById('overlay');
+const octx     = overlayCanvas.getContext('2d');
+const video    = document.getElementById('webcam');
+
+let W, H;
+function resize() {
+  const r = viewport.getBoundingClientRect();
+  W = canvas.width  = overlayCanvas.width  = Math.round(r.width);
+  H = canvas.height = overlayCanvas.height = Math.round(r.height);
+}
+resize();
+window.addEventListener('resize', () => setTimeout(resize, 50));
+new ResizeObserver(() => setTimeout(resize, 50)).observe(viewport);
+
+// ── Pure-core bridge ─────────────────────────────────────────
+// If game-core.js didn't load (sibling file missing), fall back to
+// local definitions so the HTML still works standalone.
+const GC = window.GameCore || {};
+const MAX_LIVES = GC.MAX_LIVES || 3;
+const PREFERS_REDUCED_MOTION =
+  window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ── Game State ────────────────────────────────────────────────
+const STATE = { MENU:'menu', PLAYING:'playing', PAUSED:'paused', SLOWMO:'slowmo', GAMEOVER:'gameover' };
+let gameState = STATE.MENU;
+let score = 0, highScore = parseInt(localStorage.getItem('fruitopiaHSv3') || '0');
+let lives = MAX_LIVES;
+let muted = localStorage.getItem('fruitopiaMuted') === '1';
+let fruits = [], particles = [], bladeTrail = [], scorePopups = [];
+let fingerPos = null, prevFingerPos = null, fingerVelocity = 0;
+let handVisible = false, frameCount = 0;
+let comboCount = 0, lastSliceTime = 0;
+let spawnTimer = 0, spawnInterval = 90;
+let difficulty = 1, diffTimer = 0;
+let bgPulseColor = null, bgPulseAlpha = 0;
+let warpSpeed = 0, semitonePitch = 1.0;
+let comboTimeout, prevSwishTime = 0;
+let totalFruits = 0;
+
+const fruitCounts = { watermelon:0, strawberry:0, pineapple:0, orange:0, grape:0, bomb:0 };
+const fcMap = { watermelon:'fc-wm', strawberry:'fc-sb', pineapple:'fc-pa', orange:'fc-or', grape:'fc-gr', bomb:'fc-bm' };
+
+document.getElementById('highScoreVal').textContent = highScore;
+document.getElementById('topbarHS').textContent = highScore;
+
+// ── Rank System ───────────────────────────────────────────────
+const RANKS = [
+  { min:0,    max:500,      icon:'🥗', label:'Fruit Salad Beginner', color:'#7BEBB0' },
+  { min:501,  max:2000,     icon:'🥤', label:'Smoothie Specialist',  color:'#56ccf2' },
+  { min:2001, max:5000,     icon:'🗡️', label:'Blade Apprentice',     color:'#F9A74B' },
+  { min:5001, max:Infinity, icon:'👑', label:'GOD OF THE ORCHARD',   color:'#FFD700' },
+];
+function getRank(s) { return RANKS.find(r => s >= r.min && s <= r.max) || RANKS[0]; }
+
+function syncRankUI() {
+  const r = getRank(score);
+  const rb = document.getElementById('rankBadge');
+  rb.textContent = `${r.icon} ${r.label}`;
+  rb.style.color = r.color;
+  rb.style.textShadow = `0 0 14px ${r.color}99`;
+  document.getElementById('panelRankIcon').textContent = r.icon;
+  const prn = document.getElementById('panelRankName');
+  prn.textContent = r.label; prn.style.color = r.color;
+  document.getElementById('panelScore').textContent = score;
+  document.getElementById('megaScore').textContent = score.toLocaleString();
+  document.getElementById('topbarHS').textContent = highScore;
+  const maxPts = r.max === Infinity ? 5000 : (r.max - r.min);
+  const pct = Math.min(Math.round((score - r.min) / maxPts * 100), 100);
+  document.getElementById('xpBar').style.width = pct + '%';
+  document.getElementById('xpPct').textContent = pct + '%';
+}
+
+// ── Audio Engine (ASMR Viral Edition — fully preserved) ───────
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx;
+function getAudio() { if (!audioCtx) audioCtx = new AudioCtx(); return audioCtx; }
+
+function playSwish(vel=1) {
+  if (muted) return;
+  try {
+    const a=getAudio(), buf=a.createBuffer(1,a.sampleRate*.12,a.sampleRate), d=buf.getChannelData(0);
+    for (let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/a.sampleRate*30)*Math.min(vel/15,1);
+    const src=a.createBufferSource(); src.buffer=buf;
+    const g=a.createGain(); g.gain.value=.28;
+    const f=a.createBiquadFilter(); f.type='bandpass'; f.frequency.value=2000+vel*100; f.Q.value=.5;
+    src.connect(f); f.connect(g); g.connect(a.destination); src.start();
+  } catch(e) {}
+}
+
+function playSplat() {
+  if (muted) return;
+  try {
+    const a=getAudio(), o=a.createOscillator(), o2=a.createOscillator();
+    const g=a.createGain(), dist=a.createWaveShaper(), curve=new Float32Array(128);
+    for (let i=0;i<128;i++) { const x=(i/64)-1; curve[i]=Math.tanh(x*4)*.9; }
+    dist.curve=curve; o.type='sawtooth'; o2.type='square';
+    const b=180*semitonePitch;
+    o.frequency.setValueAtTime(b*1.5,a.currentTime); o.frequency.exponentialRampToValueAtTime(b*.4,a.currentTime+.18);
+    o2.frequency.setValueAtTime(b*.8,a.currentTime); o2.frequency.exponentialRampToValueAtTime(b*.25,a.currentTime+.18);
+    g.gain.setValueAtTime(.5,a.currentTime); g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.22);
+    o.connect(dist); o2.connect(dist); dist.connect(g); g.connect(a.destination);
+    o.start(); o.stop(a.currentTime+.22); o2.start(); o2.stop(a.currentTime+.22);
+    semitonePitch = Math.min(semitonePitch * 1.0595, 3);
+  } catch(e) {}
+}
+
+function playBomb() {
+  if (muted) return;
+  try {
+    const a=getAudio(), buf=a.createBuffer(1,a.sampleRate*.5,a.sampleRate), d=buf.getChannelData(0);
+    for (let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/(a.sampleRate*.15));
+    const src=a.createBufferSource(); src.buffer=buf;
+    const g=a.createGain(); g.gain.value=.8;
+    const dist=a.createWaveShaper(), curve=new Float32Array(256);
+    for (let i=0;i<256;i++) curve[i]=(i<128?i/128:(i-256)/128)*3;
+    dist.curve=curve; src.connect(dist); dist.connect(g); g.connect(a.destination); src.start();
+  } catch(e) {}
+}
+
+function playCombo(n) {
+  if (muted) return;
+  try {
+    const a=getAudio(), notes=[261,277,294,311,330,349,370,392,415,440,466,494,523];
+    const count=Math.min(n-2,notes.length);
+    for (let i=0;i<count;i++) setTimeout(()=>{
+      const o=a.createOscillator(), g=a.createGain();
+      o.type='sine'; o.frequency.value=notes[i];
+      g.gain.setValueAtTime(.28,a.currentTime); g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.28);
+      o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime+.28);
+    }, i*75);
+  } catch(e) {}
+}
+
+// ── Fruit Definitions — candy-bright colors ───────────────────
+// FIX #3: Brighter, more saturated "candy-like" palette
+const FRUITS = [
+  { name:'watermelon', color:'#3DDC84', juiceColor:'#1DB954', innerColor:'#FF4757', bgPulse:[61,220,132],  size:52, points:10 },
+  { name:'strawberry', color:'#FF4757', juiceColor:'#C0392B', innerColor:'#FF9EB5', bgPulse:[255,71,87],   size:38, points:10 },
+  { name:'pineapple',  color:'#FFD32A', juiceColor:'#FFA502', innerColor:'#FFF3B0', bgPulse:[255,211,42],  size:48, points:10 },
+  { name:'orange',     color:'#FF6B35', juiceColor:'#E84B0F', innerColor:'#FFE0C8', bgPulse:[255,107,53],  size:44, points:10 },
+  { name:'grape',      color:'#A855F7', juiceColor:'#7C3AED', innerColor:'#DDD6FE', bgPulse:[168,85,247],  size:40, points:10 },
+];
+const BOMB = { name:'bomb', color:'#2C3E50', juiceColor:'#E74C3C', size:46, isBomb:true };
+const BOMB_CHANCE = 0.13;
+
+const WARP_STARS = Array.from({length:80}, (_,i) => {
+  const s = i * 137.5;
+  return { ox:(s*17+5)%1, oy:(s*31+7)%1, sz:0.6+(i%3)*0.4 };
+});
+
+// ── Fruit factory ─────────────────────────────────────────────
+function createFruit() {
+  const isBomb = Math.random() < BOMB_CHANCE;
+  const def = isBomb ? BOMB : FRUITS[Math.floor(Math.random() * FRUITS.length)];
+  const side = Math.random() < 0.5;
+  const x = side ? 60+Math.random()*W*0.35 : W-60-Math.random()*W*0.35;
+  const vx = (side?1:-1) * (2+Math.random()*4) * difficulty;
+  const vy = -(12+Math.random()*8) * difficulty * 0.9;
+  return { def, x, y:H+60, vx, vy, size:def.size,
+    rotation:Math.random()*Math.PI*2, rotSpeed:(Math.random()-.5)*.1,
+    eyeAnim:Math.random()*Math.PI*2, sliced:false, opacity:1, scale:1 };
+}
+
+// ── Particles ─────────────────────────────────────────────────
+function spawnJuice(x, y, color, count=18, vm=1) {
+  for (let i=0;i<count;i++) {
+    const a=Math.random()*Math.PI*2, sp=(2+Math.random()*7)*vm;
+    particles.push({ x,y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp-3*vm,
+      color, size:3+Math.random()*8, life:1, decay:.025+Math.random()*.03, type:'juice' });
+  }
+  for (let i=0;i<8;i++) {
+    const a=Math.random()*Math.PI*2, sp=(3+Math.random()*5)*vm;
+    particles.push({ x,y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp-2,
+      color:`hsl(${Math.random()*360},100%,72%)`,
+      size:4+Math.random()*6, life:1, decay:.018+Math.random()*.018,
+      type:'star', rotation:Math.random()*Math.PI*2, rotSpeed:(Math.random()-.5)*.3 });
+  }
+}
+
+function spawnHalves(f, vm=1) {
+  const { def, x, y, rotation } = f;
+  for (let h=0;h<2;h++) {
+    particles.push({ x:x+(h?12:-12), y,
+      vx:(h?3:-3)*vm+(Math.random()-.5)*2, vy:(-2+Math.random()*2)*vm,
+      color:def.juiceColor, innerColor:def.innerColor||def.color,
+      size:f.size*.9, life:1, decay:.012,
+      type:'half', rotation:rotation+(h?.2:-.2), rotSpeed:(h?.08:-.08), half:h, def });
+  }
+}
+
+function addSP(x, y, text, color='#fff') {
+  scorePopups.push({ x, y, text, color, life:1, vy:-2 });
+}
+
+// ── Slice detection ───────────────────────────────────────────
+function checkSlice() {
+  if (!fingerPos || fingerVelocity < 8) return;
+  for (let i=fruits.length-1; i>=0; i--) {
+    const f = fruits[i];
+    if (f.sliced) continue;
+    const dx = fingerPos.x - f.x, dy = fingerPos.y - f.y;
+    if (Math.sqrt(dx*dx+dy*dy) < f.size+10) {
+      f.sliced = true;
+      if (f.def.isBomb) { triggerBomb(f); fruits.splice(i,1); return; }
+      bgPulseColor = f.def.bgPulse; bgPulseAlpha = .24;
+      spawnJuice(f.x, f.y, f.def.juiceColor, 26);
+      spawnHalves(f); playSplat(); fruits.splice(i,1);
+      const now = Date.now();
+      comboCount = now - lastSliceTime < 650 ? comboCount+1 : 1;
+      lastSliceTime = now;
+      warpSpeed = Math.min(comboCount/15, 1);
+      let pts = f.def.points; if (comboCount>=3) pts += 50;
+      score += pts;
+      fruitCounts[f.def.name] = (fruitCounts[f.def.name]||0) + 1;
+      totalFruits++;
+      updateFruitPanel();
+      document.getElementById('ch1bar').style.width = Math.min(score/500*100,100)+'%';
+      document.getElementById('ch2bar').style.width = Math.min(comboCount/5*100,100)+'%';
+      document.getElementById('ch3bar').style.width = Math.min(totalFruits/10*100,100)+'%';
+      addSP(f.x, f.y-f.size, comboCount>=3?`+${pts} MEGA!`:`+${pts}`, comboCount>=3?'#FFD700':'#fff');
+      updateScore();
+      if (comboCount>=3) { showCombo(comboCount); playCombo(comboCount); }
+    }
+  }
+}
+
+function updateFruitPanel() {
+  Object.entries(fcMap).forEach(([k,id]) => {
+    document.getElementById(id).textContent = fruitCounts[k] || 0;
+  });
+}
+
+function triggerBomb(bf) {
+  playBomb(); lives--; updateLives();
+  flashScreen('#FF2222'); shakeScreen(22);
+  addSP(W/2, H/2, '💥 BOMB!', '#FF4444');
+  fruitCounts.bomb++; updateFruitPanel();
+  bgPulseColor=[255,50,50]; bgPulseAlpha=.4;
+  if (lives<=0) triggerSlowMo();
+}
+
+function triggerSlowMo() {
+  gameState = STATE.SLOWMO;
+  document.getElementById('slowmoBanner').style.opacity = '1';
+  for (let i=0;i<4;i++) spawnJuice(W/2+Math.random()*200-100, H/2+Math.random()*100-50, `hsl(${i*60},100%,65%)`, 30, .4);
+  setTimeout(() => { document.getElementById('slowmoBanner').style.opacity='0'; endGame(); }, 3200);
+}
+
+// ── UI helpers ────────────────────────────────────────────────
+function showCombo(n) {
+  const el = document.getElementById('comboDisplay');
+  const labels = ['','','','TRIPLE!','QUAD!','PENTA!','HEXA!','ULTRA!','MEGA!','RAINBOW!','GOD MODE!'];
+  el.textContent = labels[Math.min(n, labels.length-1)] || `×${n}`;
+  el.style.fontSize = `${Math.min(32+n*7, 78)}px`; el.style.opacity = '1';
+  if (n>=8) el.style.color = `hsl(${frameCount*6%360},100%,70%)`;
+  else if (n>=5) el.style.color = '#FFD700';
+  else el.style.color = '#fff';
+  clearTimeout(comboTimeout);
+  comboTimeout = setTimeout(()=>{ el.style.opacity='0'; }, 1300);
+}
+
+let shakeOffset={x:0,y:0}, shakeMag=0;
+function shakeScreen(m=18) { if (PREFERS_REDUCED_MOTION) return; shakeMag=m; }
+
+function flashScreen(color='white') {
+  if (PREFERS_REDUCED_MOTION) return;
+  const el = document.getElementById('flashOverlay');
+  el.style.background = color; el.style.opacity = '.82';
+  setTimeout(()=>{ el.style.opacity='0'; }, 130);
+}
+
+function updateScore() {
+  const el = document.getElementById('scoreNum');
+  el.textContent = score;
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  setTimeout(()=>el.classList.remove('pop'), 120);
+  syncRankUI();
+}
+
+function updateLives() {
+  const el = document.getElementById('livesDisplay');
+  el.innerHTML = '';
+  for (let i=0;i<MAX_LIVES;i++) { const s=document.createElement('span'); s.textContent=i<lives?'❤️':'🖤'; el.appendChild(s); }
+  document.getElementById('panelLives').innerHTML =
+    Array.from({length: MAX_LIVES}, (_,i)=>i<lives?'❤️':'🖤').join('');
+}
+
+// ── Dwell buttons ─────────────────────────────────────────────
+const dwellBtns = [
+  { id:'startBtn',   progressId:'startProgress',   action:'start'   },
+  { id:'restartBtn', progressId:'restartProgress',  action:'restart' },
+  { id:'resumeBtn',  progressId:'resumeProgress',   action:'resume'  },
+];
+let dwellState = {};
+
+function checkDwellButtons() {
+  if (!fingerPos) return;
+  dwellBtns.forEach(btn => {
+    const el = document.getElementById(btn.id);
+    if (!el || el.closest('.screen').classList.contains('hidden')) return;
+    const rect = el.getBoundingClientRect();
+    const vr = viewport.getBoundingClientRect();
+    // Convert canvas-space finger to page-space for comparison
+    const fx = fingerPos.x + vr.left;
+    const fy = fingerPos.y + vr.top;
+    const inside = fx>=rect.left && fx<=rect.right && fy>=rect.top && fy<=rect.bottom;
+    if (!dwellState[btn.id]) dwellState[btn.id] = {t:0};
+    if (inside) {
+      dwellState[btn.id].t += 1/60;
+      const pct = Math.min(dwellState[btn.id].t/2,1)*100;
+      document.getElementById(btn.progressId).style.width = pct+'%';
+      el.classList.add('pressing');
+      if (dwellState[btn.id].t>=2) {
+        dwellState[btn.id].t=0;
+        document.getElementById(btn.progressId).style.width='0%';
+        el.classList.remove('pressing');
+        handleAction(btn.action);
+      }
+    } else {
+      dwellState[btn.id].t = Math.max(0, dwellState[btn.id].t-.04);
+      document.getElementById(btn.progressId).style.width=(dwellState[btn.id].t/2*100)+'%';
+      if (!dwellState[btn.id].t) el.classList.remove('pressing');
+    }
+  });
+}
+
+function handleAction(a) {
+  if (a==='start'   && gameState===STATE.MENU)     startGame();
+  if (a==='restart' && gameState===STATE.GAMEOVER) restartGame();
+  if (a==='resume'  && gameState===STATE.PAUSED)   resumeGame();
+}
+document.getElementById('startBtn').addEventListener('click',   ()=>handleAction('start'));
+document.getElementById('restartBtn').addEventListener('click',  ()=>handleAction('restart'));
+document.getElementById('resumeBtn').addEventListener('click',   ()=>handleAction('resume'));
+document.getElementById('downloadBtn').addEventListener('click', downloadScorecard);
+
+// ── Pause / Resume / Mute ────────────────────────────────────
+function pauseGame() {
+  if (gameState !== STATE.PLAYING) return;
+  gameState = STATE.PAUSED;
+  document.getElementById('pauseScreen').classList.remove('hidden');
+  document.getElementById('pauseBtn').textContent = '▶';
+}
+function resumeGame() {
+  if (gameState !== STATE.PAUSED) return;
+  gameState = STATE.PLAYING;
+  document.getElementById('pauseScreen').classList.add('hidden');
+  document.getElementById('pauseBtn').textContent = '⏸';
+}
+function togglePause() {
+  if (gameState === STATE.PLAYING) pauseGame();
+  else if (gameState === STATE.PAUSED) resumeGame();
+}
+function toggleMute() {
+  muted = !muted;
+  localStorage.setItem('fruitopiaMuted', muted ? '1' : '0');
+  document.getElementById('muteBtn').textContent = muted ? '🔇' : '🔊';
+}
+document.getElementById('pauseBtn').addEventListener('click', togglePause);
+document.getElementById('muteBtn').addEventListener('click', toggleMute);
+// Initial mute button state
+document.getElementById('muteBtn').textContent = muted ? '🔇' : '🔊';
+
+// ── Return to menu (from gameover) ───────────────────────────
+function backToMenu() {
+  gameState = STATE.MENU;
+  document.getElementById('gameOverScreen').classList.add('hidden');
+  document.getElementById('pauseScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+}
+
+// ── Leaderboard (top 5 local) ────────────────────────────────
+const LB_KEY = 'fruitopiaLeaderboardV1';
+function loadLeaderboard() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LB_KEY) || '[]');
+    return (GC.topN ? GC.topN(raw, 5) : raw.slice(0,5));
+  } catch(e) { return []; }
+}
+function saveLeaderboard(list) {
+  try { localStorage.setItem(LB_KEY, JSON.stringify(list)); } catch(e) {}
+}
+function recordScore(s) {
+  const list = loadLeaderboard();
+  list.push(s);
+  const trimmed = GC.topN ? GC.topN(list, 5) : list.sort((a,b)=>b-a).slice(0,5);
+  saveLeaderboard(trimmed);
+  return trimmed;
+}
+function renderLeaderboard(currentScore) {
+  const list = loadLeaderboard();
+  const el = document.getElementById('leaderboardList');
+  if (!list.length) {
+    el.innerHTML = '<div class="leaderboard-empty">No scores yet — slice!</div>';
+    return;
+  }
+  let currentMarked = false;
+  el.innerHTML = list.map((s, i) => {
+    const isCurrent = !currentMarked && s === currentScore;
+    if (isCurrent) currentMarked = true;
+    return `<div class="leaderboard-row${isCurrent?' current':''}"><span>#${i+1}</span><span>${s.toLocaleString()}</span></div>`;
+  }).join('');
+}
+
+// ── Keyboard shortcuts ───────────────────────────────────────
+window.addEventListener('keydown', (e) => {
+  // Ignore when the user is typing in an input
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+  if (e.code === 'Space') {
+    e.preventDefault();
+    if (gameState === STATE.MENU) startGame();
+    else if (gameState === STATE.GAMEOVER) restartGame();
+    else if (gameState === STATE.PLAYING) pauseGame();
+    else if (gameState === STATE.PAUSED) resumeGame();
+  } else if (e.key === 'p' || e.key === 'P') {
+    togglePause();
+  } else if (e.key === 'm' || e.key === 'M') {
+    toggleMute();
+  } else if (e.key === 'Escape') {
+    if (gameState === STATE.GAMEOVER || gameState === STATE.PAUSED) backToMenu();
+  } else if (e.key === 'r' || e.key === 'R') {
+    if (gameState === STATE.GAMEOVER) restartGame();
+  }
+});
+
+// ── Game flow ─────────────────────────────────────────────────
+function startGame() {
+  gameState=STATE.PLAYING; score=0; lives=MAX_LIVES; difficulty=1; diffTimer=0;
+  fruits=[]; particles=[]; scorePopups=[]; bladeTrail=[]; comboCount=0;
+  spawnTimer=0; spawnInterval=90; warpSpeed=0; bgPulseAlpha=0;
+  semitonePitch=1.0; totalFruits=0;
+  Object.keys(fruitCounts).forEach(k=>fruitCounts[k]=0);
+  updateFruitPanel(); updateScore(); updateLives(); syncRankUI();
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('gameOverScreen').classList.add('hidden');
+  document.getElementById('pauseScreen').classList.add('hidden');
+  document.getElementById('slowmoBanner').style.opacity='0';
+  document.getElementById('pauseBtn').textContent='⏸';
+  ['ch1bar','ch2bar','ch3bar'].forEach(id=>document.getElementById(id).style.width='0%');
+}
+
+function endGame() {
+  gameState = STATE.GAMEOVER;
+  const isHigh = score > highScore;
+  if (isHigh) {
+    highScore = score;
+    localStorage.setItem('fruitopiaHSv3', highScore);
+    document.getElementById('topbarHS').textContent = highScore;
+  }
+  document.getElementById('finalScore').textContent = score;
+  document.getElementById('newHighMsg').classList.toggle('show', isHigh);
+  const rank = getRank(score);
+  const rEl = document.getElementById('rankResult');
+  rEl.textContent = `${rank.icon} ${rank.label}`;
+  rEl.style.color = rank.color;
+  rEl.style.textShadow = `0 0 18px ${rank.color}99`;
+  document.getElementById('highScoreVal').textContent = highScore;
+  recordScore(score);
+  renderLeaderboard(score);
+  document.getElementById('gameOverScreen').classList.remove('hidden');
+  syncRankUI();
+}
+
+function restartGame() { startGame(); }
+
+// ── Scorecard download ────────────────────────────────────────
+function downloadScorecard() {
+  const sc = document.getElementById('scorecardCanvas');
+  const cx = sc.getContext('2d');
+  cx.clearRect(0,0,600,400);
+  // Royal Blue gradient background
+  const grd=cx.createLinearGradient(0,0,600,400);
+  grd.addColorStop(0,'#040952'); grd.addColorStop(1,'#0812A7');
+  cx.fillStyle=grd; cx.fillRect(0,0,600,400);
+  // Teal border
+  cx.strokeStyle='rgba(133,220,208,0.55)'; cx.lineWidth=4; cx.strokeRect(8,8,584,384);
+  // Title
+  cx.font="bold 38px 'Fredoka', sans-serif"; cx.fillStyle='#85DCD0'; cx.textAlign='center';
+  cx.fillText('🍉 Fruitopia',300,66);
+  cx.font="12px 'Nunito', sans-serif"; cx.fillStyle='rgba(255,255,255,0.4)';
+  cx.fillText('FRUIT SLICE AR · HAND TRACKING · v3',300,92);
+  cx.strokeStyle='rgba(133,220,208,0.2)'; cx.lineWidth=1;
+  cx.beginPath(); cx.moveTo(60,108); cx.lineTo(540,108); cx.stroke();
+  cx.font="14px 'Nunito', sans-serif"; cx.fillStyle='rgba(255,255,255,0.45)';
+  cx.fillText('FINAL SCORE',300,146);
+  cx.font="bold 90px 'Fredoka', sans-serif"; cx.fillStyle='#FFD700';
+  cx.fillText(score,300,244);
+  const rank=getRank(score);
+  cx.font="bold 24px 'Fredoka', sans-serif"; cx.fillStyle=rank.color;
+  cx.fillText(`${rank.icon} ${rank.label}`,300,284);
+  cx.font="13px 'Nunito', sans-serif"; cx.fillStyle='rgba(255,255,255,0.3)';
+  cx.fillText(`Personal best: ${highScore}`,300,314);
+  cx.font='26px sans-serif';
+  ['🍓','🍍','🍊','🍉','🍇'].forEach((e,i)=>cx.fillText(e,155+i*75,356));
+  cx.font="10px 'Nunito', sans-serif"; cx.fillStyle='rgba(255,255,255,0.18)';
+  cx.fillText(new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}),300,390);
+  const link=document.createElement('a');
+  link.download=`fruitopia-score-${score}.png`; link.href=sc.toDataURL('image/png'); link.click();
+}
+
+// ── Background — bright airy teal-to-blue radial ──────────────
+// FIX #3: Replaced dark starfield with bright airy gradient
+function drawBackground() {
+  ctx.save();
+
+  // Bright airy base gradient — teal center fading to royal blue
+  const grd = ctx.createRadialGradient(W*0.5, H*0.4, 0, W*0.5, H*0.4, W*0.9);
+  if (bgPulseColor && bgPulseAlpha > 0.005) {
+    const [r,g,b] = bgPulseColor, bl = bgPulseAlpha;
+    grd.addColorStop(0,   `rgba(${r},${g},${b},${(bl*0.7).toFixed(2)})`);
+    grd.addColorStop(0.45,`rgba(${Math.round(r*0.4+20)},${Math.round(g*0.5+30)},${Math.round(b*0.3+120)},0.9)`);
+    grd.addColorStop(1,   '#040952');
+    bgPulseAlpha *= 0.92;
+  } else {
+    // Default: soft teal-centre → royal blue
+    grd.addColorStop(0,   '#1A6FA8'); // bright sky centre
+    grd.addColorStop(0.4, '#0D3580');
+    grd.addColorStop(1,   '#040952');
+    bgPulseAlpha = 0;
+  }
+  ctx.fillStyle = grd;
+  ctx.fillRect(0, 0, W, H);
+
+  // Soft light rays from top-centre (airy feel)
+  ctx.save();
+  for (let i=0;i<6;i++) {
+    const angle = -Math.PI/2 + (i-2.5)*0.18;
+    const alpha = 0.03 + 0.015*Math.sin(frameCount*0.007+i);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = '#85DCD0';
+    ctx.beginPath();
+    ctx.moveTo(W*0.5, 0);
+    ctx.lineTo(W*0.5 + Math.cos(angle+0.08)*W*1.2, H*1.1);
+    ctx.lineTo(W*0.5 + Math.cos(angle-0.08)*W*1.2, H*1.1);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Warp star layer (preserved from v2 for combo effect)
+  const ws = warpSpeed, isWarp = ws > 0.3;
+  warpSpeed = Math.max(0, warpSpeed - (gameState===STATE.PLAYING ? 0.003 : 0.008));
+  for (let i=0;i<WARP_STARS.length;i++) {
+    const st = WARP_STARS[i], sx=st.ox*W, sy=st.oy*H;
+    const br = 0.12 + 0.22*Math.sin(frameCount*0.009+i);
+    if (isWarp && ws>0.25) {
+      const sl=ws*80*(st.sz+.5), angle=Math.atan2(sy-H/2, sx-W/2);
+      ctx.globalAlpha = Math.min(br+ws*.5, .75);
+      ctx.strokeStyle = ws>.7 ? `hsl(${(frameCount*3+i*7)%360},100%,80%)` : 'rgba(255,255,255,0.9)';
+      ctx.lineWidth = st.sz*(1+ws);
+      ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(sx-Math.cos(angle)*sl, sy-Math.sin(angle)*sl); ctx.stroke();
+    } else {
+      ctx.globalAlpha = br * 0.7;
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.beginPath(); ctx.arc(sx, sy, st.sz, 0, Math.PI*2); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+// ── Draw Fruit — candy colors + white shine dot ───────────────
+// FIX #3: Added prominent shine dot on top-left of every fruit
+function drawFruit(f) {
+  ctx.save();
+  ctx.translate(f.x+shakeOffset.x, f.y+shakeOffset.y);
+  ctx.rotate(f.rotation); ctx.scale(f.scale, f.scale); ctx.globalAlpha = f.opacity;
+  const r = f.size, def = f.def;
+
+  if (def.isBomb) {
+    ctx.shadowBlur=18; ctx.shadowColor='#FF3333';
+    ctx.fillStyle='#1a1a2e'; ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='#555'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.stroke();
+    // Bomb shine
+    ctx.fillStyle='rgba(255,255,255,0.14)';
+    ctx.beginPath(); ctx.ellipse(-r*.22,-r*.32,r*.26,r*.16,-.4,0,Math.PI*2); ctx.fill();
+    // Fuse
+    ctx.strokeStyle='#8B4513'; ctx.lineWidth=3; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(0,-r); ctx.quadraticCurveTo(r*.5,-r*1.4,r*.3,-r*1.7); ctx.stroke();
+    const fl=Math.sin(frameCount*.4)*.5+.5;
+    ctx.fillStyle=`hsl(${40+fl*20},100%,${60+fl*20}%)`; ctx.shadowColor='#ffaa00'; ctx.shadowBlur=10+fl*10;
+    ctx.beginPath(); ctx.arc(r*.3,-r*1.7,4+fl*3,0,Math.PI*2); ctx.fill(); ctx.shadowBlur=0;
+    drawKawaiiEyes(0,r*.12,r*.5,true);
+  } else {
+    ctx.shadowBlur=16; ctx.shadowColor=def.color+'AA';
+    // Main fruit body
+    ctx.fillStyle=def.color; ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.fill();
+    // Inner lighter zone
+    ctx.fillStyle=def.innerColor||def.color; ctx.globalAlpha=f.opacity*.25;
+    ctx.beginPath(); ctx.arc(r*.08,r*.08,r*.68,0,Math.PI*2); ctx.fill();
+    ctx.globalAlpha=f.opacity;
+    // Outline
+    ctx.strokeStyle='rgba(0,0,0,0.12)'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.stroke();
+    ctx.shadowBlur=0;
+    // ── WHITE SHINE DOT (top-left) — new in v3 ─────────────
+    ctx.fillStyle='rgba(255,255,255,0.72)';
+    ctx.beginPath(); ctx.arc(-r*.28,-r*.32, r*.22, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.38)';
+    ctx.beginPath(); ctx.arc(-r*.18,-r*.22, r*.1, 0, Math.PI*2); ctx.fill();
+    // Kawaii eyes
+    const blink = Math.sin(f.eyeAnim+frameCount*.028) > 0.93;
+    drawKawaiiEyes(0, r*.14, r*.52, false, blink);
+    // Blush cheeks
+    ctx.fillStyle='rgba(255,180,180,0.45)';
+    ctx.beginPath(); ctx.ellipse(-r*.37,r*.28,r*.17,r*.1,0,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse( r*.37,r*.28,r*.17,r*.1,0,0,Math.PI*2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawKawaiiEyes(ox, oy, spread, crying, blink=false) {
+  const eyeY=oy-spread*.08, eyeX=spread*.36;
+  ctx.fillStyle='#1a1a1a';
+  if (blink) {
+    ctx.lineWidth=2.8; ctx.strokeStyle='#1a1a1a'; ctx.lineCap='round';
+    [-eyeX,eyeX].forEach(ex=>{ ctx.beginPath(); ctx.moveTo(ox+ex-5,eyeY); ctx.lineTo(ox+ex+5,eyeY); ctx.stroke(); });
+  } else {
+    [-eyeX,eyeX].forEach(ex=>{
+      ctx.beginPath(); ctx.ellipse(ox+ex,eyeY,5.5,crying?3.8:6.5,0,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(ox+ex+2,eyeY-2,2,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#1a1a1a';
+    });
+    if (crying) {
+      ctx.fillStyle='#5bc8ff';
+      [-eyeX,eyeX].forEach(ex=>{ ctx.beginPath(); ctx.ellipse(ox+ex,eyeY+8+Math.sin(frameCount*.1)*3,2.5,5,0,0,Math.PI*2); ctx.fill(); });
+    }
+  }
+  ctx.strokeStyle='#1a1a1a'; ctx.lineWidth=2.5; ctx.lineCap='round';
+  ctx.beginPath();
+  if (crying) ctx.arc(ox,eyeY+spread*.44,spread*.16,Math.PI*.12,Math.PI*.88,true);
+  else ctx.arc(ox,eyeY+spread*.22,spread*.17,0.1,Math.PI*.94);
+  ctx.stroke();
+}
+
+function drawParticle(p) {
+  ctx.save(); ctx.globalAlpha=p.life*.9;
+  ctx.translate(p.x+shakeOffset.x, p.y+shakeOffset.y);
+  if (p.type==='juice') {
+    ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(0,0,p.size,0,Math.PI*2); ctx.fill();
+  } else if (p.type==='star') {
+    ctx.rotate(p.rotation); ctx.fillStyle=p.color; drawStar5(ctx,0,0,p.size);
+  } else if (p.type==='half') {
+    ctx.rotate(p.rotation);
+    ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(0,0,p.size,0,Math.PI); ctx.closePath(); ctx.fill();
+    ctx.fillStyle=p.innerColor; ctx.globalAlpha=p.life*.75;
+    ctx.beginPath(); ctx.arc(0,0,p.size*.7,0,Math.PI); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#333'; ctx.globalAlpha=p.life*.6;
+    for (let s=0;s<4;s++) { const sx=(s/3-.5)*p.size*1.1; ctx.beginPath(); ctx.ellipse(sx,-p.size*.28,2.5,4,0,0,Math.PI*2); ctx.fill(); }
+  }
+  ctx.restore();
+}
+
+function drawStar5(ctx, cx, cy, r) {
+  let rot=-Math.PI/2, step=Math.PI/5;
+  ctx.beginPath(); ctx.moveTo(cx,cy-r);
+  for (let i=0;i<5;i++) {
+    ctx.lineTo(cx+Math.cos(rot)*r, cy+Math.sin(rot)*r); rot+=step;
+    ctx.lineTo(cx+Math.cos(rot)*r*.4, cy+Math.sin(rot)*r*.4); rot+=step;
+  }
+  ctx.closePath(); ctx.fill();
+}
+
+// ── Blade trail (rainbow at combo≥5, preserved) ───────────────
+function updateBlade() {
+  if (fingerPos) {
+    bladeTrail.push({x:fingerPos.x, y:fingerPos.y, life:1});
+    if (bladeTrail.length>24) bladeTrail.shift();
+    const now=Date.now();
+    if (fingerVelocity>12 && now-prevSwishTime>80) { playSwish(fingerVelocity); prevSwishTime=now; }
+  } else {
+    if (bladeTrail.length) bladeTrail.shift();
+  }
+  bladeTrail.forEach((p,i) => p.life=(i+1)/bladeTrail.length);
+}
+
+function drawBlade() {
+  if (bladeTrail.length<2) return;
+  ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round';
+  const isRainbow = comboCount >= 5;
+  ctx.beginPath(); bladeTrail.forEach((p,i)=>{ i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y); });
+  ctx.strokeStyle = isRainbow ? `hsla(${(frameCount*5)%360},100%,70%,.18)` : 'rgba(255,255,255,0.12)';
+  ctx.lineWidth=28; ctx.stroke();
+  ctx.beginPath(); bladeTrail.forEach((p,i)=>{ i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y); });
+  if (isRainbow) {
+    const hue=(frameCount*5)%360;
+    ctx.strokeStyle=`hsla(${hue},100%,70%,.92)`;
+    ctx.shadowColor=`hsla(${hue},100%,50%,.8)`; ctx.shadowBlur=30;
+  } else {
+    const last=bladeTrail[bladeTrail.length-1], first=bladeTrail[0];
+    const grad=ctx.createLinearGradient(first.x,first.y,last.x,last.y);
+    grad.addColorStop(0,'rgba(133,220,208,0)');
+    grad.addColorStop(.5,'rgba(133,220,208,0.55)');
+    grad.addColorStop(1,'rgba(255,255,255,0.95)');
+    ctx.strokeStyle=grad; ctx.shadowBlur=0;
+  }
+  ctx.lineWidth=fingerVelocity>15?12:8; ctx.stroke(); ctx.shadowBlur=0;
+  if (fingerVelocity>10) {
+    bladeTrail.forEach((p,i)=>{
+      if (i%3===0 && Math.random()<.38) {
+        const hue=isRainbow?(frameCount*5+i*20)%360:180+i*4;
+        ctx.fillStyle=`hsla(${hue},100%,90%,${p.life*.8})`;
+        ctx.beginPath(); ctx.arc(p.x+(Math.random()-.5)*8,p.y+(Math.random()-.5)*8,2+Math.random()*2,0,Math.PI*2); ctx.fill();
+      }
+    });
+  }
+  if (fingerPos) {
+    const tc = isRainbow ? `hsl(${(frameCount*5)%360},100%,75%)` : 'rgba(133,220,208,0.95)';
+    ctx.shadowBlur=20; ctx.shadowColor=isRainbow?`hsl(${(frameCount*5)%360},100%,50%)`:'rgba(133,220,208,0.8)';
+    ctx.fillStyle=tc; ctx.beginPath(); ctx.arc(fingerPos.x,fingerPos.y,10,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,0.9)'; ctx.lineWidth=2; ctx.stroke(); ctx.shadowBlur=0;
+  }
+  ctx.restore();
+}
+
+function drawScorePopups() {
+  scorePopups.forEach(p=>{
+    ctx.save(); ctx.globalAlpha=p.life;
+    ctx.font=`bold ${Math.round(18+(1-p.life)*10)}px 'Fredoka', cursive`;
+    ctx.fillStyle=p.color; ctx.textAlign='center';
+    ctx.shadowColor='rgba(0,0,0,0.8)'; ctx.shadowBlur=6;
+    ctx.fillText(p.text, p.x+shakeOffset.x, p.y+shakeOffset.y);
+    ctx.restore();
+  });
+}
+
+// ── Spawner ───────────────────────────────────────────────────
+function spawnFruits() {
+  spawnTimer++;
+  if (spawnTimer >= spawnInterval) {
+    spawnTimer=0;
+    const count = Math.random()<.2+difficulty*.05 ? 2 : 1;
+    for (let i=0;i<count;i++) fruits.push(createFruit());
+  }
+}
+
+// ── Menu decoration ───────────────────────────────────────────
+let menuFruits = [];
+function initMenuFruits() {
+  for (let i=0;i<6;i++) {
+    const def=FRUITS[i%FRUITS.length];
+    menuFruits.push({ def, x:Math.random()*W, y:Math.random()*H,
+      vx:(Math.random()-.5)*1.5, vy:(Math.random()-.5)*1.5,
+      size:32+Math.random()*18, rotation:Math.random()*Math.PI*2,
+      rotSpeed:(Math.random()-.5)*.03, eyeAnim:Math.random()*Math.PI*2,
+      scale:1, opacity:.3, sliced:false });
+  }
+}
+initMenuFruits();
+
+function drawMenuFruits() {
+  menuFruits.forEach(f=>{
+    f.x+=f.vx; f.y+=f.vy; f.rotation+=f.rotSpeed; f.eyeAnim+=.02;
+    if(f.x<-80)f.x=W+80; if(f.x>W+80)f.x=-80;
+    if(f.y<-80)f.y=H+80; if(f.y>H+80)f.y=-80;
+    drawFruit(f);
+  });
+}
+
+// ── Main game loop ────────────────────────────────────────────
+function gameLoop() {
+  requestAnimationFrame(gameLoop);
+  frameCount++;
+  if (shakeMag>0) {
+    shakeOffset.x=(Math.random()-.5)*shakeMag; shakeOffset.y=(Math.random()-.5)*shakeMag;
+    shakeMag*=.87; if(shakeMag<.5){shakeMag=0;shakeOffset={x:0,y:0};}
+  }
+  ctx.clearRect(0,0,W,H);
+  drawBackground();
+
+  if (gameState===STATE.PAUSED) {
+    // Render world frozen; no physics/spawns/slices. Dwell + blade still
+    // update so the user can dwell-to-resume.
+    fruits.forEach(drawFruit); particles.forEach(drawParticle); drawScorePopups();
+    checkDwellButtons(); updateBlade(); drawBlade();
+    return;
+  }
+
+  if (gameState===STATE.SLOWMO) {
+    const G=.038;
+    for (let i=particles.length-1;i>=0;i--) {
+      const p=particles[i]; p.x+=p.vx*.15; p.y+=p.vy*.15;
+      p.vy+=p.type!=='half'?G:G*1.5;
+      if(p.type==='star'||p.type==='half') p.rotation+=p.rotSpeed*.15;
+      p.life-=p.decay*.15; if(p.life<=0) particles.splice(i,1);
+    }
+    particles.forEach(drawParticle); drawBlade(); return;
+  }
+
+  if (gameState===STATE.PLAYING) {
+    diffTimer++;
+    if (diffTimer%600===0) { difficulty=Math.min(difficulty+.12,2.2); spawnInterval=Math.max(45,spawnInterval-5); }
+    spawnFruits();
+    for (let i=fruits.length-1;i>=0;i--) {
+      const f=fruits[i]; f.vy+=.38; f.x+=f.vx; f.y+=f.vy;
+      f.rotation+=f.rotSpeed; f.eyeAnim+=.02;
+      if (f.y>H+100) {
+        if (!f.def.isBomb) {
+          lives--; updateLives();
+          addSP(f.x>W/2?W-80:80, H/2, '💔 Missed!', '#FF6666');
+          if (lives<=0) { fruits.splice(i,1); setTimeout(()=>triggerSlowMo(),100); continue; }
+        }
+        fruits.splice(i,1);
+      }
+    }
+    for (let i=particles.length-1;i>=0;i--) {
+      const p=particles[i]; p.x+=p.vx; p.y+=p.vy;
+      p.vy+=p.type!=='half'?.2:.35;
+      if(p.type==='star'||p.type==='half') p.rotation+=p.rotSpeed;
+      p.life-=p.decay; if(p.life<=0) particles.splice(i,1);
+    }
+    for (let i=scorePopups.length-1;i>=0;i--) {
+      const p=scorePopups[i]; p.y+=p.vy; p.life-=.018; if(p.life<=0) scorePopups.splice(i,1);
+    }
+    checkSlice(); checkDwellButtons(); updateBlade();
+    particles.forEach(drawParticle); fruits.forEach(drawFruit); drawBlade(); drawScorePopups();
+  } else {
+    checkDwellButtons(); updateBlade();
+    if (gameState===STATE.MENU) drawMenuFruits();
+    drawBlade();
+  }
+}
+
+// ── MediaPipe — FIX #2: use canvas.getBoundingClientRect() ────
+// Landmark coords mapped to viewport rect, not window dimensions
+let mpHands, mpCamera;
+
+async function setupCamera() {
+  document.getElementById('cameraStatus').textContent = '📷 Requesting camera...';
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video:{width:1280,height:720,facingMode:'user'} });
+    video.srcObject = stream;
+    await new Promise(resolve => video.addEventListener('loadedmetadata', resolve, {once:true}));
+    document.getElementById('cameraStatus').textContent = '✅ Camera ready! Hand tracking active.';
+    initMediaPipe();
+  } catch(e) {
+    document.getElementById('cameraStatus').textContent = '❌ Camera unavailable — mouse/touch mode active!';
+    setupMouseFallback();
+  }
+}
+
+function initMediaPipe() {
+  mpHands = new Hands({ locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}` });
+  mpHands.setOptions({ maxNumHands:1, modelComplexity:1, minDetectionConfidence:.72, minTrackingConfidence:.65 });
+  mpHands.onResults(onHandResults);
+  mpCamera = new Camera(video, { onFrame: async()=>await mpHands.send({image:video}), width:1280, height:720 });
+  mpCamera.start();
+}
+
+let prevFingerTime = Date.now();
+
+// ── FIX #2 (CRITICAL): Correct coordinate mapping ─────────────
+// Use canvas.getBoundingClientRect() so finger aligns with fruits
+// inside the nested sidebar+card layout, not the full window.
+function onHandResults(results) {
+  octx.clearRect(0,0,W,H);
+  if (results.multiHandLandmarks && results.multiHandLandmarks.length>0) {
+    handVisible = true;
+    const tip = results.multiHandLandmarks[0][8]; // Index fingertip
+
+    // Get canvas's actual rendered rect on the page
+    const rect = canvas.getBoundingClientRect();
+
+    // MediaPipe gives normalized [0,1] coords relative to input frame.
+    // Mirror X (webcam is front-facing) then scale to canvas pixel dimensions.
+    const fx = (1 - tip.x) * rect.width;
+    const fy = tip.y * rect.height;
+
+    prevFingerPos = fingerPos ? {...fingerPos} : null;
+    fingerPos = { x:fx, y:fy };
+
+    if (prevFingerPos) {
+      const dx=fx-prevFingerPos.x, dy=fy-prevFingerPos.y;
+      const now=Date.now(), dt=Math.max(now-prevFingerTime,1);
+      fingerVelocity = Math.sqrt(dx*dx+dy*dy) * (16/dt);
+      prevFingerTime = now;
+    }
+  } else {
+    handVisible = false; fingerPos = null; fingerVelocity = 0;
+  }
+}
+
+// ── Mouse/touch fallback ──────────────────────────────────────
+function setupMouseFallback() {
+  let lastMt = Date.now();
+  function mh(x, y) {
+    // Convert page coords → canvas-local coords using getBoundingClientRect
+    const rect = canvas.getBoundingClientRect();
+    const lx = x - rect.left;
+    const ly = y - rect.top;
+    prevFingerPos = fingerPos ? {...fingerPos} : null;
+    fingerPos = { x:lx, y:ly };
+    const now = Date.now();
+    if (prevFingerPos) {
+      const dx=lx-prevFingerPos.x, dy=ly-prevFingerPos.y;
+      fingerVelocity = Math.sqrt(dx*dx+dy*dy) * (16/Math.max(now-lastMt,1));
+    }
+    lastMt = now;
+  }
+  canvas.addEventListener('mousemove',  e => mh(e.clientX, e.clientY));
+  canvas.addEventListener('touchmove',  e => { e.preventDefault(); const t=e.touches[0]; mh(t.clientX, t.clientY); }, {passive:false});
+  canvas.addEventListener('mouseleave', () => { fingerPos=null; fingerVelocity=0; });
+}
+
+// ── Boot ──────────────────────────────────────────────────────
+setupCamera();
+updateLives();
+syncRankUI();
+gameLoop();
+</script>
+</body>
+</html>
